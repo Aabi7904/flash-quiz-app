@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2 class="mb-4">Quiz App</h2>
+
+    <div class="progress mb-4">
+      <div class="progress-bar bg-info"
+           role="progressbar"
+           style="width: {{ ((q_num - 1) / total * 100) | round(0) }}%;"
+           aria-valuenow="{{ q_num - 1 }}"
+           aria-valuemin="0"
+           aria-valuemax="{{ total }}">
+      </div>
+    </div>
+
+    <h5 class="mb-3">Question {{ q_num }} of {{ total }}</h5>
+
+    {% if show_feedback %}
+        <div class="alert {{ 'alert-success' if 'Correct' in feedback else 'alert-danger' }}">
+            {{ feedback }}
+            <div class="explanation">{{ explanation }}</div>
+        </div>
+        <a href="{{ url_for('quiz_page') }}" class="btn btn-primary">Next</a>
+    {% else %}
+        <form method="POST">
+            <p class="fw-bold">{{ question }}</p>
+            <div class="mb-3">
+                {% for option in options %}
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="answer"
+                               value="{{ option }}"
+                               id="option{{ loop.index }}"
+                               required>
+                        <label class="form-check-label" for="option{{ loop.index }}">
+                          {{ option }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-success px-4">Submit</button>
+        </form>
+    {% endif %}
+{% endblock %}

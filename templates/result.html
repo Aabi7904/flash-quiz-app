@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2 class="mb-4">Quiz Complete!</h2>
+    <div class="alert alert-info">
+        <h4>Your Score:</h4>
+        <p class="display-5">{{ score }} / {{ total }}</p>
+        {% if score == total %}
+            <div class="alert alert-success mt-3">Perfect score! 🎉 Amazing job!</div>
+        {% elif score > total / 2 %}
+            <div class="alert alert-warning mt-3">Good effort! Try again to improve.</div>
+        {% else %}
+            <div class="alert alert-danger mt-3">Keep practicing! You’ll get better.</div>
+        {% endif %}
+    </div>
+    <a href="{{ url_for('home') }}" class="btn btn-primary">Try Again</a>
+{% endblock %}
